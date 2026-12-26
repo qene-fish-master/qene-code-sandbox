@@ -1,5 +1,5 @@
 /* © 2025 Kiwe 線上娛樂 */
-const CACHE='qene-v0.7-preview23';
+const CACHE='qene-v0.7-preview35';
 const FILES=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('qene-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
